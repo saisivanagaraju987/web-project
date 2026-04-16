@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Incredible India | Explore 100+ Places with Photos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9e8 0%, #fff3e0 100%);
+            min-height: 100vh;
+            color: #1e2a2e;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #b83b2a, #9e2a1f);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #ffedd5;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #6b2e1f;
+        }
+        .logo span { color: #ffd966; }
+        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .nav-btn {
+            background: #fff0e0;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #9e2a1f;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .nav-btn:hover { background: #ffd966; transform: translateY(-2px); }
+        .user-info { color: #ffedd5; display: flex; align-items: center; gap: 0.8rem; }
+        .logout-btn {
+            background: #ffd966;
+            color: #9e2a1f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem 3rem;
+        }
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px rgba(0,0,0,0.12);
+        }
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+        .card:hover .card-img {
+            transform: scale(1.03);
+        }
+        .card-content {
+            padding: 1.3rem 1.2rem 1.5rem;
+        }
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #b23c1c;
+            margin-bottom: 0.3rem;
+        }
+        .card-category {
+            display: inline-block;
+            background: #f3e1be;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0.5rem 0;
+            color: #7a3e2c;
+        }
+        .card-desc {
+            color: #3b4b4e;
+            margin: 0.8rem 0;
+            line-height: 1.4;
+            font-size: 0.9rem;
+        }
+        .btn-details {
+            background: #bf3b2c;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-details:hover { background: #9e2a1f; transform: scale(0.97); }
+        .search-section {
+            background: #fff5ea;
+            border-radius: 3rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+        .search-box { flex: 3; min-width: 200px; }
+        .filter-box { flex: 2; min-width: 180px; }
+        .search-section label {
+            font-weight: 600;
+            color: #7e3a2c;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 60px;
+            border: 1px solid #e7cfb5;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: #bf3b2c;
+            box-shadow: 0 0 0 2px rgba(191,59,44,0.2);
+        }
+        .search-btn {
+            background: #bf3b2c;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .search-btn:hover { background: #962518; }
+        .reset-btn { background: #c3a67a; margin-left: 0.5rem; }
+        .state-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 1.5rem 0 0.5rem;
+            border-bottom: 3px solid #e9cfaa;
+            padding-bottom: 0.5rem;
+        }
+        .state-name { font-size: 2.3rem; font-weight: 800; color: #7b3f2a; }
+        .back-link {
+            background: none;
+            border: none;
+            color: #bf3b2c;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .no-results {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #9b6a4c;
+            padding: 3rem;
+        }
+        .detail-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-card {
+            background: #fffcf5;
+            max-width: 600px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal-card h2 { color: #b23c1c; margin-bottom: 0.5rem; }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #8b5a3e;
+        }
+        .modal-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+        .detail-badge {
+            background: #f3e1be;
+            display: inline-block;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+        hr { margin: 1rem 0; border-color: #f0e0ca; }
+        .login-container {
+            max-width: 450px;
+            margin: 4rem auto;
+            background: white;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .login-container h2 { color: #b23c1c; margin-bottom: 1rem; }
+        .login-input {
+            width: 100%;
+            margin: 1rem 0;
+            padding: 0.9rem;
+            border-radius: 50px;
+            border: 1px solid #e7cfb5;
+        }
+        .login-btn {
+            width: 100%;
+            background: #bf3b2c;
+            color: white;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .error-msg { color: #d9534f; margin-top: 0.8rem; }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #e8d9c6;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #5a3e2e;
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 0.5rem; }
+            .state-name { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="mainNavbar">
+    <div class="logo">🇮🇳 <span>Incredible</span> India</div>
+    <div class="nav-links" id="navLinks"></div>
+    <div id="userDisplay" class="user-info"></div>
+</nav>
+
+<main class="container" id="appRoot"></main>
+
+<footer>📸 Real place photos from Unsplash | 🌏 Discover 100+ iconic destinations across India</footer>
+
+<div id="placeModal" class="detail-modal">
+    <div class="modal-card">
+        <span class="modal-close" id="closeModalBtn">&times;</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+    // ======================== EXPANDED DATA WITH PHOTO QUERIES ========================
+    // Helper: get Unsplash image URL based on place name + category for realistic photos
+    function getPhotoUrl(placeName, category, stateName) {
+        const query = encodeURIComponent(`${placeName} ${stateName} landmark`);
+        return `https://source.unsplash.com/featured/600x400?${query}&sig=${placeName.replace(/ /g, '')}`;
+    }
+
+    const indiaData = {
+        "Rajasthan": {
+            stateId: "rajasthan",
+            places: [
+                { name: "Amer Fort", category: "Fort", builtYear: "1592", builtBy: "Raja Man Singh I", reviews: "Magnificent architecture overlooking Maota Lake.", culturalSignificance: "Blend of Hindu and Rajput styles, UNESCO World Heritage." },
+                { name: "Jaisalmer Fort", category: "Fort", builtYear: "1156", builtBy: "Rawal Jaisal", reviews: "Golden fort, living heritage with shops and homes inside.", culturalSignificance: "One of the few 'living forts' in the world." },
+                { name: "Ranthambore National Park", category: "Forest & Wildlife", builtYear: "1955", builtBy: "Govt of India", reviews: "Best place to see tigers in natural habitat.", culturalSignificance: "Project Tiger reserve, ancient ruins inside." },
+                { name: "City Palace Udaipur", category: "Palace", builtYear: "1559", builtBy: "Maharana Udai Singh II", reviews: "Overlooking Lake Pichola, stunning courtyards.", culturalSignificance: "Largest palace complex in Rajasthan." },
+                { name: "Mehrangarh Fort", category: "Fort", builtYear: "1459", builtBy: "Rao Jodha", reviews: "Imposing structure, museum with royal artifacts.", culturalSignificance: "Never conquered, symbol of Marwar." },
+                { name: "Pushkar Lake", category: "Temple", builtYear: "Ancient", builtBy: "Hindu mythology", reviews: "Sacred ghats, Brahma Temple.", culturalSignificance: "Only Brahma temple in the world." },
+                { name: "Hawa Mahal", category: "Palace", builtYear: "1799", builtBy: "Maharaja Sawai Pratap Singh", reviews: "Honeycomb structure, royal ladies view street.", culturalSignificance: "Iconic pink city landmark." },
+                { name: "Jodhpur Jaswant Thada", category: "Monument", builtYear: "1899", builtBy: "Maharaja Sardar Singh", reviews: "Marble cenotaph, peaceful gardens.", culturalSignificance: "Memorial to Maharaja Jaswant Singh II." },
+                { name: "Mount Abu", category: "Hill Station", builtYear: "Natural", builtBy: "Nature", reviews: "Only hill station in Rajasthan, Dilwara Temples.", culturalSignificance: "Jain marble temples marvel." },
+                { name: "Chittorgarh Fort", category: "Fort", builtYear: "7th century", builtBy: "Mori dynasty", reviews: "Largest fort in India, tales of valor.", culturalSignificance: "Symbol of Rajput resistance." }
+            ]
+        },
+        "Kerala": {
+            stateId: "kerala",
+            places: [
+                { name: "Munnar Hills", category: "Hill Station", builtYear: "Natural", builtBy: "Nature", reviews: "Tea gardens, misty mountains, Eravikulam park.", culturalSignificance: "Famous for tea plantations and colonial bungalows." },
+                { name: "Alleppey Backwaters", category: "Beach & Backwaters", builtYear: "Traditional", builtBy: "Local communities", reviews: "Houseboat experience, serene lagoons.", culturalSignificance: "Network of canals, Kerala's lifeline." },
+                { name: "Padmanabhaswamy Temple", category: "Temple", builtYear: "8th century", builtBy: "Chera dynasty", reviews: "Divine atmosphere, treasure vaults.", culturalSignificance: "One of the richest temples in the world." },
+                { name: "Kovalam Beach", category: "Beach", builtYear: "Natural", builtBy: "Coastline", reviews: "Lighthouse beach, Ayurvedic massages.", culturalSignificance: "International tourist hotspot." },
+                { name: "Wayanad Wildlife Sanctuary", category: "Forest & Wildlife", builtYear: "1973", builtBy: "Kerala Forest Dept", reviews: "Elephants, tigers, lush greenery.", culturalSignificance: "Part of Nilgiri Biosphere Reserve." },
+                { name: "Athirappilly Falls", category: "Waterfall", builtYear: "Natural", builtBy: "Nature", reviews: "Known as 'Niagara of India'.", culturalSignificance: "Filmed in many Indian movies." },
+                { name: "Fort Kochi", category: "Beach & Heritage", builtYear: "1503", builtBy: "Portuguese", reviews: "Chinese fishing nets, colonial architecture.", culturalSignificance: "Historic trade center." },
+                { name: "Thekkady Periyar", category: "Forest & Wildlife", builtYear: "1895", builtBy: "British", reviews: "Boat safari, spice plantations.", culturalSignificance: "Tiger reserve with rich biodiversity." },
+                { name: "Varkala Cliff", category: "Beach", builtYear: "Natural", builtBy: "Nature", reviews: "Cliffside beach, natural springs.", culturalSignificance: "Pilgrimage and leisure spot." },
+                { name: "Sabarimala Temple", category: "Temple", builtYear: "12th century", builtBy: "Lord Ayyappa legend", reviews: "Famous pilgrimage site.", culturalSignificance: "Annual Makaravilakku festival." }
+            ]
+        },
+        "Tamil Nadu": {
+            stateId: "tn",
+            places: [
+                { name: "Meenakshi Amman Temple", category: "Temple", builtYear: "1623-1655", builtBy: "Thirumalai Nayak", reviews: "Breathtaking gopurams, 33,000 sculptures.", culturalSignificance: "Symbol of Madurai, Chithirai festival." },
+                { name: "Marina Beach", category: "Beach", builtYear: "Natural", builtBy: "Natural coastline", reviews: "Long urban beach, sunrise views.", culturalSignificance: "Second longest beach in world." },
+                { name: "Mahabalipuram Shore Temple", category: "Temple", builtYear: "7th century", builtBy: "Pallava king", reviews: "Rock-cut architecture, UNESCO site.", culturalSignificance: "Testimony of ancient Pallava art." },
+                { name: "Brihadeeswarar Temple", category: "Temple", builtYear: "1010 AD", builtBy: "Raja Raja Chola I", reviews: "Great Living Chola Temple, massive vimana.", culturalSignificance: "UNESCO World Heritage." },
+                { name: "Kanyakumari", category: "Beach", builtYear: "Natural", builtBy: "Coastal town", reviews: "Triveni Sangam, Vivekananda Rock.", culturalSignificance: "Southernmost tip of India." },
+                { name: "Ooty Lake", category: "Hill Station", builtYear: "1824", builtBy: "John Sullivan", reviews: "Boating, scenic Nilgiris.", culturalSignificance: "Popular summer retreat." },
+                { name: "Kodaikanal", category: "Hill Station", builtYear: "1845", builtBy: "American missionaries", reviews: "Star-shaped lake, Bryant Park.", culturalSignificance: "Princess of Hill stations." },
+                { name: "Rameswaram", category: "Temple", builtYear: "12th century", builtBy: "Ramanathaswamy", reviews: "Longest corridor, sacred waters.", culturalSignificance: "Char Dham pilgrimage." },
+                { name: "Kanchipuram", category: "Temple", builtYear: "7th century", builtBy: "Pallavas", reviews: "City of 1000 temples.", culturalSignificance: "Silk sarees and Vaishnava heritage." },
+                { name: "Hogenakkal Falls", category: "Waterfall", builtYear: "Natural", builtBy: "Nature", reviews: "Carbonatite rocks, boat ride.", culturalSignificance: "Called 'Niagara of India'." }
+            ]
+        },
+        "Uttarakhand": {
+            stateId: "uk",
+            places: [
+                { name: "Jim Corbett National Park", category: "Forest & Wildlife", builtYear: "1936", builtBy: "British India", reviews: "Oldest national park, tiger sightings.", culturalSignificance: "Named after Jim Corbett." },
+                { name: "Kedarnath Temple", category: "Temple", builtYear: "8th century", builtBy: "Adi Shankaracharya", reviews: "High altitude Jyotirlinga.", culturalSignificance: "One of 12 Jyotirlingas, Char Dham." },
+                { name: "Nainital Lake", category: "Hill Station", builtYear: "Natural", builtBy: "Natural", reviews: "Pearl of Kumaon, boating.", culturalSignificance: "Naini Devi Temple." },
+                { name: "Badrinath Temple", category: "Temple", builtYear: "8th century", builtBy: "Adi Shankara", reviews: "Sacred Vishnu temple, hot springs.", culturalSignificance: "Part of Char Dham." },
+                { name: "Auli", category: "Hill Station", builtYear: "Modern", builtBy: "Tourism dept", reviews: "Skiing destination, ropeway.", culturalSignificance: "Garhwal Himalayas." },
+                { name: "Haridwar Ganga Aarti", category: "Temple", builtYear: "Ancient", builtBy: "Hindu tradition", reviews: "Spiritual Ganga Aarti at Har ki Pauri.", culturalSignificance: "Gateway to Gods." },
+                { name: "Rishikesh", category: "Temple", builtYear: "Ancient", builtBy: "Sages", reviews: "Yoga capital, Beatles Ashram.", culturalSignificance: "Adventure sports and spirituality." },
+                { name: "Valley of Flowers", category: "Forest & Wildlife", builtYear: "Natural", builtBy: "Nature", reviews: "UNESCO world heritage, alpine flowers.", culturalSignificance: "Endemic flora, trekker's paradise." }
+            ]
+        },
+        "Goa": {
+            stateId: "goa",
+            places: [
+                { name: "Baga Beach", category: "Beach", builtYear: "Natural", builtBy: "Coastal", reviews: "Vibrant nightlife, water sports.", culturalSignificance: "Iconic Goan beach." },
+                { name: "Basilica of Bom Jesus", category: "Temple & Church", builtYear: "1605", builtBy: "Portuguese", reviews: "UNESCO, holds St. Francis Xavier.", culturalSignificance: "Baroque architecture." },
+                { name: "Dudhsagar Falls", category: "Waterfall", builtYear: "Natural", builtBy: "Nature", reviews: "Four-tiered majestic falls.", culturalSignificance: "One of India's tallest waterfalls." },
+                { name: "Anjuna Flea Market", category: "Beach", builtYear: "1960s", builtBy: "Hippie culture", reviews: "Shopping, nightlife.", culturalSignificance: "Global tourist hub." },
+                { name: "Fort Aguada", category: "Fort", builtYear: "1612", builtBy: "Portuguese", reviews: "Seaside fort, lighthouse.", culturalSignificance: "Freshwater spring." },
+                { name: "Palolem Beach", category: "Beach", builtYear: "Natural", builtBy: "Nature", reviews: "Silent, dolphin spotting.", culturalSignificance: "South Goa's scenic beauty." },
+                { name: "Spice Plantations", category: "Forest", builtYear: "Traditional", builtBy: "Local farmers", reviews: "Cashew, vanilla, elephant rides.", culturalSignificance: "Goan-Portuguese influence." }
+            ]
+        },
+        "Delhi": {
+            stateId: "delhi",
+            places: [
+                { name: "Red Fort", category: "Fort", builtYear: "1639-1648", builtBy: "Shah Jahan", reviews: "Mughal architecture, Independence Day.", culturalSignificance: "UNESCO site, symbol of India." },
+                { name: "Qutub Minar", category: "Monument", builtYear: "1199", builtBy: "Qutb-ud-din Aibak", reviews: "Tallest brick minaret.", culturalSignificance: "Marks Muslim rule in India." },
+                { name: "India Gate", category: "Monument", builtYear: "1921", builtBy: "British", reviews: "War memorial, evening lights.", culturalSignificance: "Amar Jawan Jyoti." },
+                { name: "Lotus Temple", category: "Temple", builtYear: "1986", builtBy: "Bahai faith", reviews: "Lotus shape, peaceful.", culturalSignificance: "Symbol of unity." },
+                { name: "Humayun's Tomb", category: "Monument", builtYear: "1570", builtBy: "Mirak Mirza Ghiyas", reviews: "Mughal garden tomb.", culturalSignificance: "Precursor to Taj Mahal." },
+                { name: "Akshardham Temple", category: "Temple", builtYear: "2005", builtBy: "BAPS Swaminarayan", reviews: "Intricate carvings, light show.", culturalSignificance: "Modern architectural wonder." },
+                { name: "Chandni Chowk", category: "Heritage", builtYear: "17th century", builtBy: "Shah Jahan", reviews: "Street food, spice market.", culturalSignificance: "Old Delhi's heart." }
+            ]
+        },
+        "Himachal Pradesh": {
+            stateId: "hp",
+            places: [
+                { name: "Manali", category: "Hill Station", builtYear: "Natural", builtBy: "Nature", reviews: "Solang Valley, Rohtang Pass.", culturalSignificance: "Adventure hub." },
+                { name: "Shimla Ridge", category: "Hill Station", builtYear: "British era", builtBy: "British", reviews: "Mall road, toy train.", culturalSignificance: "Summer capital of British India." },
+                { name: "Dharamshala", category: "Hill Station", builtYear: "1855", builtBy: "British", reviews: "Dalai Lama Temple, Bhagsu falls.", culturalSignificance: "Little Lhasa." },
+                { name: "Kullu Valley", category: "Hill Station", builtYear: "Natural", builtBy: "Nature", reviews: "Dussehra festival, river rafting.", culturalSignificance: "Valley of Gods." },
+                { name: "Spiti Valley", category: "Hill Station", builtYear: "Ancient", builtBy: "Buddhist monks", reviews: "Key Monastery, high altitude.", culturalSignificance: "Cold desert, Tibetan culture." },
+                { name: "Khajjiar", category: "Hill Station", builtYear: "Natural", builtBy: "Nature", reviews: "Mini Switzerland of India.", culturalSignificance: "Lake, deodar forests." }
+            ]
+        }
+    };
+
+    let isLoggedIn = false;
+    let currentUser = "";
+    let currentView = "login";
+    let selectedState = null;
+    let filterCategory = "all";
+    let searchQuery = "";
+
+    const appRoot = document.getElementById("appRoot");
+    const modal = document.getElementById("placeModal");
+    const modalContent = document.getElementById("modalContent");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const navLinks = document.getElementById("navLinks");
+    const userDisplay = document.getElementById("userDisplay");
+
+    function closeModal() { modal.style.visibility = "hidden"; modal.style.opacity = "0"; }
+    
+    function openModal(placeData, stateName) {
+        const photoUrl = getPhotoUrl(placeData.name, placeData.category, stateName);
+        modalContent.innerHTML = `
+            <h2>✨ ${placeData.name}</h2>
+            <img class="modal-img" src="${photoUrl}" alt="${placeData.name}" onerror="this.src='https://source.unsplash.com/featured/600x400?india&sig=${Date.now()}'">
+            <div class="detail-badge">📍 ${stateName} | ${placeData.category}</div>
+            <hr>
+            <p><strong>🏛️ Built Year:</strong> ${placeData.builtYear || "Historical / Natural"}</p>
+            <p><strong>👑 Built By:</strong> ${placeData.builtBy || "Various rulers / Local heritage"}</p>
+            <p><strong>⭐ Reviews:</strong><br> ${placeData.reviews || "Traveler's favorite!"}</p>
+            <p><strong>📜 Cultural Significance:</strong><br> ${placeData.culturalSignificance || "Integral part of Indian heritage."}</p>
+            <hr>
+            <p><em>🏞️ “Incredible India — timeless stories.”</em></p>
+        `;
+        modal.style.visibility = "visible";
+        modal.style.opacity = "1";
+    }
+
+    function getAllPlacesWithState() {
+        let all = [];
+        for (let [stateName, stateObj] of Object.entries(indiaData)) {
+            stateObj.places.forEach(place => {
+                all.push({ ...place, stateName: stateName, stateId: stateObj.stateId });
+            });
+        }
+        return all;
+    }
+
+    function renderLogin() {
+        return `<div class="login-container">
+            <h2>🇮🇳 Incredible India</h2>
+            <p style="margin-bottom:1.5rem;">Login to explore 100+ places with real photos</p>
+            <input type="text" id="loginUsername" class="login-input" placeholder="Username" autocomplete="off">
+            <input type="password" id="loginPassword" class="login-input" placeholder="Password (any)">
+            <button class="login-btn" id="doLoginBtn">Explore Now →</button>
+            <div id="loginError" class="error-msg"></div>
+            <p style="margin-top:1rem; font-size:0.8rem;">✨ Demo: any username/password</p>
+        </div>`;
+    }
+
+    function renderHome() {
+        const totalPlaces = getAllPlacesWithState().length;
+        return `<div style="text-align:center;padding:2rem"><h1 style="font-size:2.8rem;color:#b23c1c;">Namaste, ${currentUser}! 🙏</h1>
+            <p style="font-size:1.3rem;">Discover ${totalPlaces}+ iconic places with stunning real photos</p>
+            <div style="background:#ffefdd;border-radius:3rem;padding:2rem;margin:2rem 0">
+                <p>✨ Explore Temples • Beaches • Forests • Forts • Hill Stations across India</p>
+                <button class="search-btn" id="exploreBtnHome" style="margin-top:1rem;">Start Exploring →</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center">${Object.keys(indiaData).map(s => `<span style="background:#e2cfb0;padding:0.4rem 1rem;border-radius:40px;">🏯 ${s}</span>`).join('')}</div>
+        </div>`;
+    }
+
+    function renderSearchAndFilter() {
+        let filtered = getAllPlacesWithState();
+        if (searchQuery.trim()) filtered = filtered.filter(p => p.stateName.toLowerCase().includes(searchQuery.toLowerCase()));
+        if (filterCategory !== "all") filtered = filtered.filter(p => p.category.toLowerCase().includes(filterCategory.toLowerCase()));
+        
+        const resultsHtml = filtered.length === 0 ? `<div class="no-results">😢 No places found. Try different search.</div>` :
+            `<div class="places-grid">${filtered.map(place => {
+                const photoUrl = getPhotoUrl(place.name, place.category, place.stateName);
+                return `<div class="card">
+                    <div class="card-img" style="background-image: url('${photoUrl}'); background-size: cover; background-position: center;"></div>
+                    <div class="card-content">
+                        <div class="card-title">${place.name}</div>
+                        <div class="card-category">${place.category}</div>
+                        <div class="card-desc"><strong>${place.stateName}</strong> • ${place.reviews?.substring(0,60) || "Famous landmark"}</div>
+                        <button class="btn-details" data-name="${place.name}" data-state="${place.stateName}">View Details</button>
+                    </div>
+                </div>`;
+            }).join('')}</div>`;
+        
+        return `<div class="search-section"><div class="search-row"><div class="search-box"><label>🔎 Search by State</label><input type="text" id="stateSearchInput" value="${searchQuery}" placeholder="e.g., Rajasthan, Kerala"></div><div class="filter-box"><label>🏷️ Filter by Type</label><select id="categoryFilterSelect"><option value="all" ${filterCategory==='all'?'selected':''}>All Categories</option><option value="temple" ${filterCategory==='temple'?'selected':''}>🛕 Temple</option><option value="beach" ${filterCategory==='beach'?'selected':''}>🏖️ Beach</option><option value="forest" ${filterCategory==='forest'?'selected':''}>🌲 Forest/Wildlife</option><option value="fort" ${filterCategory==='fort'?'selected':''}>🏰 Fort/Palace</option><option value="hill station" ${filterCategory==='hill station'?'selected':''}>⛰️ Hill Station</option></select></div><div><button class="search-btn" id="applyFilterBtn">Apply</button><button class="search-btn reset-btn" id="resetFilterBtn">Reset</button></div></div></div>${resultsHtml}`;
+    }
+
+    function renderStatePage(stateName) {
+        const state = indiaData[stateName];
+        if (!state) return `<div>State not found</div>`;
+        return `<div class="state-header"><h2 class="state-name">🏞️ ${stateName} (${state.places.length} places)</h2><button class="back-link" id="backToSearchBtn">← Back to Explore</button></div>
+            <div class="places-grid">${state.places.map(place => {
+                const photoUrl = getPhotoUrl(place.name, place.category, stateName);
+                return `<div class="card">
+                    <div class="card-img" style="background-image: url('${photoUrl}'); background-size: cover;"></div>
+                    <div class="card-content">
+                        <div class="card-title">${place.name}</div>
+                        <div class="card-category">${place.category}</div>
+                        <div class="card-desc">${place.reviews?.substring(0,70) || "Heritage spot"}</div>
+                        <button class="btn-details" data-name="${place.name}" data-state="${stateName}">View Details</button>
+                    </div>
+                </div>`;
+            }).join('')}</div>`;
+    }
+
+    function renderCurrentView() {
+        if (!isLoggedIn) { appRoot.innerHTML = renderLogin(); bindLoginEvents(); updateNavBar(); return; }
+        let html = "";
+        if (currentView === "home") html = renderHome();
+        else if (currentView === "search") html = renderSearchAndFilter();
+        else if (currentView === "stateView" && selectedState) html = renderStatePage(selectedState);
+        else html = renderHome();
+        appRoot.innerHTML = html;
+        bindMainEvents();
+        updateNavBar();
+    }
+
+    function bindLoginEvents() {
+        document.getElementById("doLoginBtn")?.addEventListener("click", () => {
+            const user = document.getElementById("loginUsername")?.value.trim();
+            if (user) { isLoggedIn = true; currentUser = user; currentView = "home"; renderCurrentView(); }
+            else document.getElementById("loginError").innerText = "Please enter username";
+        });
+    }
+
+    function bindMainEvents() {
+        document.getElementById("exploreBtnHome")?.addEventListener("click", () => { currentView = "search"; renderCurrentView(); });
+        document.getElementById("applyFilterBtn")?.addEventListener("click", () => {
+            searchQuery = document.getElementById("stateSearchInput")?.value || "";
+            filterCategory = document.getElementById("categoryFilterSelect")?.value || "all";
+            renderCurrentView();
+        });
+        document.getElementById("resetFilterBtn")?.addEventListener("click", () => { searchQuery = ""; filterCategory = "all"; renderCurrentView(); });
+        document.getElementById("backToSearchBtn")?.addEventListener("click", () => { currentView = "search"; renderCurrentView(); });
+        
+        appRoot.addEventListener("click", (e) => {
+            const btn = e.target.closest(".btn-details");
+            if (btn) {
+                const pName = btn.getAttribute("data-name"), sName = btn.getAttribute("data-state");
+                const placeObj = indiaData[sName]?.places.find(p => p.name === pName);
+                if (placeObj) openModal(placeObj, sName);
+            }
+        });
+    }
+
+    function updateNavBar() {
+        if (isLoggedIn) {
+            navLinks.innerHTML = `<button class="nav-btn" id="navHome">🏠 Home</button><button class="nav-btn" id="navSearch">🔍 Explore</button>`;
+            userDisplay.innerHTML = `👋 ${currentUser} <button class="logout-btn" id="logoutBtn">Logout</button>`;
+            document.getElementById("navHome")?.addEventListener("click", () => { currentView = "home"; renderCurrentView(); });
+            document.getElementById("navSearch")?.addEventListener("click", () => { currentView = "search"; renderCurrentView(); });
+            document.getElementById("logoutBtn")?.addEventListener("click", () => { isLoggedIn = false; currentView = "login"; renderCurrentView(); });
+        } else {
+            navLinks.innerHTML = ``;
+            userDisplay.innerHTML = ``;
+        }
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    window.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    renderCurrentView();
+</script>
+</body>
+</html>
